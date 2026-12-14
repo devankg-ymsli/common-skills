@@ -1,0 +1,7 @@
+# Default: the AI CoE reviews every change.
+* @ymsli/ai-coe
+
+# Per-folder ownership. Later lines take precedence over earlier ones.
+# Keep @ymsli/ai-coe on each line so the CoE can still approve.
+# skills/sql-migration-helper/ @ymsli/data-team @ymsli/ai-coe
+# skills/secrets-preflight/    @ymsli/security-team @ymsli/ai-coe

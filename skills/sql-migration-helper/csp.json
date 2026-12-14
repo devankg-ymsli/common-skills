@@ -1,0 +1,12 @@
+{
+  "name": "SQL Migration Helper",
+  "description": "Drafts reversible migrations and a rollback plan from a schema diff, using expand and contract.",
+  "version": "0.1.0",
+  "tools": ["cursor"],
+  "category": "data-migrations",
+  "owner": "kavya.rao@yamaha-motor-india.com",
+  "ownerName": "Kavya Rao",
+  "ownerTeam": "data",
+  "licence": "internal",
+  "changelog": "First release."
+}

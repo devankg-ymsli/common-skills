@@ -1,0 +1,22 @@
+# OS and editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp
+*~
+
+# Local environment and secrets. Never commit these.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+
+# Tooling output
+node_modules/
+.csp/
+*.zip
+*.log

@@ -1,0 +1,27 @@
+title = "common-skills gitleaks config"
+
+# Start from the gitleaks default ruleset and add internal rules on top.
+[extend]
+useDefault = true
+
+[[rules]]
+id = "azure-storage-connection-string"
+description = "Azure Storage connection string with an account key"
+regex = '''(?i)DefaultEndpointsProtocol=https?;\s*AccountName=[a-z0-9]{3,24};\s*AccountKey=[A-Za-z0-9+/]{80,90}={0,2}'''
+keywords = ["accountkey", "defaultendpointsprotocol"]
+tags = ["azure", "storage", "connection-string"]
+
+[[rules]]
+id = "internal-host-credentials-in-url"
+description = "Credentials embedded in a URL for an internal yamaha-motor-india.com host"
+regex = '''(?i)[a-z][a-z0-9+.-]*://[^\s:/@'"]+:[^\s/@'"]+@(?:[a-z0-9-]+\.)*corp\.yamaha-motor-india\.com'''
+keywords = ["corp.yamaha-motor-india.com"]
+tags = ["internal", "credentials", "url"]
+
+[allowlist]
+description = "Documentation placeholders"
+regexTarget = "match"
+regexes = [
+  '''<[A-Z_]+>''',
+  '''\$\{?[A-Z_]+\}?''',
+]

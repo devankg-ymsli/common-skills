@@ -1,0 +1,12 @@
+{
+  "name": "API Changelog Writer",
+  "description": "Drafts a consumer-facing API changelog from an OpenAPI diff, breaking changes first.",
+  "version": "0.9.0",
+  "tools": ["claude-code", "copilot"],
+  "category": "docs-knowledge",
+  "owner": "rahul.verma@yamaha-motor-india.com",
+  "ownerName": "Rahul Verma",
+  "ownerTeam": "platform",
+  "licence": "internal",
+  "changelog": "Uses oasdiff when installed and adds before/after JSON for breaking changes."
+}

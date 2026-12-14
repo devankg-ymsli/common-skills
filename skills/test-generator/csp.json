@@ -1,0 +1,12 @@
+{
+  "name": "Agent: Test Generator",
+  "description": "Reads your diff and drafts unit tests for changed functions in the repo's existing style.",
+  "version": "1.1.0",
+  "tools": ["claude-code"],
+  "category": "testing-qa",
+  "owner": "ananya.iyer@yamaha-motor-india.com",
+  "ownerName": "Ananya Iyer",
+  "ownerTeam": "ai-coe",
+  "licence": "internal",
+  "changelog": "Runs only the touched test files and marks tests that expose bugs instead of editing source."
+}

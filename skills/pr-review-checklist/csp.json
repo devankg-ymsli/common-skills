@@ -1,0 +1,12 @@
+{
+  "name": "PR Review Checklist",
+  "description": "Checks commit style, missing tests and risky paths, then adds a risk summary to your PR.",
+  "version": "1.3.0",
+  "tools": ["claude-code", "cursor"],
+  "category": "code-review",
+  "owner": "himanshu.sharma@yamaha-motor-india.com",
+  "ownerName": "Himanshu Sharma",
+  "ownerTeam": "ai-coe",
+  "licence": "internal",
+  "changelog": "Flags public API changes in the risk summary."
+}

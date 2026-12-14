@@ -1,0 +1,12 @@
+{
+  "name": "MCP: Jira Ticket Linker",
+  "description": "Links commits and PRs to Jira tickets using the key in your branch name.",
+  "version": "2.0.1",
+  "tools": ["claude-code", "cursor", "copilot", "windsurf"],
+  "category": "git-workflow",
+  "owner": "rahul.verma@yamaha-motor-india.com",
+  "ownerName": "Rahul Verma",
+  "ownerTeam": "platform",
+  "licence": "internal",
+  "changelog": "Fixes ticket key detection for branch names that use underscores."
+}

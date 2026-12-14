@@ -1,0 +1,12 @@
+{
+  "name": "Commit Message Formatter",
+  "description": "Rewrites unpushed commit messages into Conventional Commits before you push.",
+  "version": "1.0.2",
+  "tools": ["claude-code"],
+  "category": "git-workflow",
+  "owner": "devankg@yamaha-motor-india.com",
+  "ownerName": "Devank G.",
+  "ownerTeam": "ai-coe",
+  "licence": "internal",
+  "changelog": "Keeps Signed-off-by and Submitted-by trailers when rewording."
+}

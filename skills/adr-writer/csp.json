@@ -1,0 +1,12 @@
+{
+  "name": "ADR Writer",
+  "description": "Writes Architecture Decision Records in the team template, numbered and filed with your existing ADRs.",
+  "version": "1.0.0",
+  "tools": ["claude-code", "cursor", "windsurf"],
+  "category": "docs-knowledge",
+  "owner": "rahul.verma@yamaha-motor-india.com",
+  "ownerName": "Rahul Verma",
+  "ownerTeam": "platform",
+  "licence": "internal",
+  "changelog": "First stable release with supersede handling and ADR index updates."
+}

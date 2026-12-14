@@ -1,0 +1,12 @@
+{
+  "name": "Secrets Preflight",
+  "description": "Scans staged changes for credentials and .env leaks before commit, and helps move them to Key Vault.",
+  "version": "1.2.0",
+  "tools": ["claude-code", "cursor", "copilot", "windsurf"],
+  "category": "security",
+  "owner": "arjun.mehta@yamaha-motor-india.com",
+  "ownerName": "Arjun Mehta",
+  "ownerTeam": "security",
+  "licence": "internal",
+  "changelog": "Adds Azure Service Bus, SAS token and internal-host credential patterns."
+}

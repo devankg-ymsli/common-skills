@@ -1,0 +1,80 @@
+name: check
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: check-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          # --no-renames so a file moved between folders shows both paths.
+          mapfile -t files < <(git diff --name-only --no-renames origin/main HEAD)
+
+          if [ "${#files[@]}" -eq 0 ]; then
+            echo "No changed files."
+            exit 0
+          fi
+
+          outside=()
+          declare -A slugs=()
+          for f in "${files[@]}"; do
+            if [[ "$f" =~ ^skills/([^/]+)/.+ ]]; then
+              slugs["${BASH_REMATCH[1]}"]=1
+            else
+              outside+=("$f")
+            fi
+          done
+
+          status=0
+          if [ "${#outside[@]}" -gt 0 ]; then
+            echo "::error::This PR changes files outside skills/<slug>/. Repo-level changes need a separate PR from an admin."
+            printf '  %s\n' "${outside[@]}"
+            status=1
+          fi
+          if [ "${#slugs[@]}" -gt 1 ]; then
+            echo "::error::This PR touches ${#slugs[@]} packages. Submit one skill per PR."
+            printf '  skills/%s/\n' "${!slugs[@]}"
+            status=1
+          fi
+          if [ "$status" -eq 0 ]; then
+            echo "Scope OK: skills/${!slugs[*]}/"
+          fi
+          exit "$status"
+
+      - name: Validate packages
+        # @ymsli/csp is published from the platform repo (common-skills-platform),
+        # not from this repo. Same checks as `csp validate` run locally:
+        # structure, frontmatter, csp.json, mcp.json schema, version bump,
+        # archive safety, licence, and risk lint (warnings only).
+        run: npx -y @ymsli/csp@^0 validate --changed-since origin/main
+
+      - name: Secrets (gitleaks)
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITLEAKS_CONFIG: .gitleaks.toml
+          # Required for repos owned by an organisation.
+          GITLEAKS_LICENSE: ${{ secrets.GITLEAKS_LICENSE }}

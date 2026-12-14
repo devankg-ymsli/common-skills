@@ -1,0 +1,12 @@
+{
+  "name": "MCP: Confluence Sync",
+  "description": "Pulls the right Confluence page into context when an agent needs design docs or runbooks.",
+  "version": "1.4.0",
+  "tools": ["claude-code", "cursor", "copilot", "windsurf"],
+  "category": "docs-knowledge",
+  "owner": "himanshu.sharma@yamaha-motor-india.com",
+  "ownerName": "Himanshu Sharma",
+  "ownerTeam": "ai-coe",
+  "licence": "internal",
+  "changelog": "Adds CONFLUENCE_SPACES to limit search to selected spaces."
+}
