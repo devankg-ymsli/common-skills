@@ -1,0 +1,34 @@
+{
+  "name": "Design System",
+  "description": "Builds three-layer design tokens, CSS variables and component specs so UI stays consistent across a codebase.",
+  "version": "1.0.0",
+  "tools": [
+    "claude-code",
+    "cursor",
+    "copilot",
+    "windsurf"
+  ],
+  "primaryPractice": "web-oss-engineering",
+  "applicablePractices": [
+    "mobile-engineering"
+  ],
+  "lifecycleStages": [
+    "design",
+    "development"
+  ],
+  "capabilities": [
+    "generation",
+    "documentation"
+  ],
+  "technologies": [
+    "css",
+    "tailwind",
+    "react"
+  ],
+  "vettingStatus": "review",
+  "owner": "devankg@yamaha-motor-india.com",
+  "ownerName": "Devank G.",
+  "ownerTeam": "ai-coe",
+  "licence": "MIT",
+  "changelog": "Vendored from upstream v1.0.0 (claudekit, MIT)."
+}

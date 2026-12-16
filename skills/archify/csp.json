@@ -1,0 +1,35 @@
+{
+  "name": "Archify",
+  "description": "Turns requirements or Mermaid into validated architecture, sequence and state diagrams as standalone HTML.",
+  "version": "3.0.0",
+  "tools": [
+    "claude-code",
+    "cursor",
+    "copilot",
+    "windsurf"
+  ],
+  "primaryPractice": "shared-engineering",
+  "applicablePractices": [
+    "backend-engineering",
+    "web-oss-engineering",
+    "sap-erp"
+  ],
+  "lifecycleStages": [
+    "design"
+  ],
+  "capabilities": [
+    "documentation",
+    "generation"
+  ],
+  "technologies": [
+    "mermaid",
+    "html",
+    "typescript"
+  ],
+  "vettingStatus": "review",
+  "owner": "devankg@yamaha-motor-india.com",
+  "ownerName": "Devank G.",
+  "ownerTeam": "ai-coe",
+  "licence": "MIT",
+  "changelog": "Vendored from upstream v3.0 (tt-a1i, MIT). Upstream test suite dropped; runtime files only."
+}
