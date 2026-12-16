@@ -1,0 +1,15 @@
+{
+  "name": "Dependency Upgrade Planner",
+  "description": "Turns a pile of outdated dependencies into a staged upgrade plan, with CVEs and breaking changes called out.",
+  "version": "1.0.0",
+  "tools": [
+    "claude-code",
+    "cursor"
+  ],
+  "category": "security",
+  "owner": "arjun.mehta@yamaha-motor-india.com",
+  "ownerName": "Arjun Mehta",
+  "ownerTeam": "security",
+  "licence": "internal",
+  "changelog": "First release."
+}

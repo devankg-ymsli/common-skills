@@ -1,0 +1,15 @@
+{
+  "name": "Flaky Test Triage",
+  "description": "Finds tests that fail intermittently, reproduces them, and proposes a fix or a quarantine with an owner.",
+  "version": "1.0.1",
+  "tools": [
+    "claude-code",
+    "cursor"
+  ],
+  "category": "testing-qa",
+  "owner": "priya.nair@yamaha-motor-india.com",
+  "ownerName": "Priya Nair",
+  "ownerTeam": "qa",
+  "licence": "internal",
+  "changelog": "Quarantine block now records the opened ticket so it cannot be forgotten."
+}

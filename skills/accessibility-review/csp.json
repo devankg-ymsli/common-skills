@@ -1,0 +1,16 @@
+{
+  "name": "Accessibility Review",
+  "description": "Reviews changed UI code against WCAG 2.2 AA and reports real barriers with the fix, not a rule dump.",
+  "version": "1.1.0",
+  "tools": [
+    "claude-code",
+    "cursor",
+    "copilot"
+  ],
+  "category": "code-review",
+  "owner": "rahul.verma@yamaha-motor-india.com",
+  "ownerName": "Rahul Verma",
+  "ownerTeam": "platform",
+  "licence": "internal",
+  "changelog": "Adds the WCAG 2.2 target-size and focus-appearance checks."
+}

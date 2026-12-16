@@ -1,48 +1,43 @@
-# Agent: Test Generator
+# Test Generator
 
-A sub-agent that reads your diff and drafts unit tests for the functions you changed, in the style your repo already uses.
+Writes unit tests for the functions you just changed, in the style the repo already uses, and runs them until they pass.
 
 ## What it does
 
-1. Lists the functions and methods that changed in the diff.
-2. Reads nearby test files to learn the framework, file layout, mocking approach and naming.
-3. Writes tests for the success path, each changed branch, boundary values and the error path.
-4. Runs only the tests it touched and reports the result.
-
-It never edits production code. If a test exposes what looks like a bug, it leaves that test marked as skipped or todo with a reason and tells you.
+1. Reads the diff between your branch and its base, and lists the functions whose bodies changed.
+2. Works out the runner, file naming, assertion style and fixture conventions from the tests already in the repo.
+3. Writes tests covering the happy path, each branch, the boundaries and the error paths.
+4. Runs the suite and iterates until the new tests are green.
+5. Reports what it covered, what it skipped, and anything that looks like a real bug.
 
 ## When to use it
 
-- You finished a change and want test coverage drafted before opening a PR.
-- The PR Review Checklist skill flagged "untested changes".
-- You are adding tests to an older module and want them to match the existing ones.
-
-It is less useful for code with no existing tests anywhere in the repo, because it has no house style to copy. In that case tell it which framework to use.
+- After writing a feature, before opening the pull request.
+- When the PR Review Checklist flags changed functions with no matching test change.
+- When you inherit a module with thin coverage and want a sensible first suite.
 
 ## Compatibility
 
-Claude Code only. The agent is installed under `.claude/agents/test-generator.md` and needs the Read, Grep, Glob, Bash, Edit and Write tools. Bash is used to run `git diff` and your test command.
+Works in all four tools. The skill reads your repo's own test config, so it adapts to Vitest, Jest, pytest, JUnit, Go's `testing` and similar. If the repo has no test runner at all, it proposes one and asks before adding a dependency.
 
 ## Example
 
-Ask: "Use the test-generator agent on my current changes."
-
-For a diff that changed `applyCoupon()` in `src/pricing/coupon.ts`, the agent might report:
+Ask: "Write tests for what I changed on this branch."
 
 ```
-Updated src/pricing/coupon.test.ts (Vitest, existing describe block)
-applyCoupon:
-  - applies a percentage coupon to the subtotal
-  - caps the discount at maxDiscount
-  - rejects an expired coupon with CouponExpiredError
-  - returns the subtotal unchanged for a zero-value coupon
-Ran: npx vitest run src/pricing/coupon.test.ts  (4 passed)
-Skipped: formatCouponCode (rename only)
+src/pricing/discount.test.ts   7 tests
+src/pricing/tiers.test.ts      4 tests
+
+✓ 11 passed (11)
+
+Not covered: renderBadge (src/ui/Badge.tsx) — JSX only, no logic.
+Possible bug: applyDiscount(-5) returns a negative total rather than throwing.
 ```
 
-## Tips
+## Notes
 
-- Review the generated tests as you would a colleague's. Check that the assertions test what the function should do, not just what it currently does.
-- Point it at a specific diff or file range if the branch is large.
+- It will not restructure your code to make it testable. If something is untestable, it tells you and suggests the change rather than making it.
+- It will not weaken an assertion to get a green run. A failing test is reported as a finding.
+- Generated files, lockfiles and formatting-only changes are ignored.
 
-Owner: Ananya Iyer (AI CoE)
+Owner: Priya Nair (QA team)

@@ -25,50 +25,7 @@ Each package is a folder `skills/<slug>/`. The slug is lowercase kebab-case, 3 t
 
 The folder contains:
 
-- **Exactly one manifest.** It decides the type.
-  - `SKILL.md` (skill): YAML frontmatter with `name` (must equal the slug) and `description` (one or two sentences, written for the model, saying when to use it). The body is the instructions for the AI.
-  - `AGENT.md` (agent): the same frontmatter, plus an optional `tools` list such as `[Read, Grep, Bash]`. The body is the agent's system prompt.
-  - `mcp.json` (mcp): an MCP server config.
-
-    ```json
-    {
-      "name": "<slug>",
-      "server": {
-        "command": "npx",
-        "args": ["-y", "@scope/pkg@1.2.3"],
-        "env": {
-          "JIRA_BASE_URL": { "description": "...", "required": true, "secret": false }
-        }
-      }
-    }
-    ```
-
-    `env` entries describe variables. Never put values in them. Pin package versions; `@latest` is not allowed.
-- **`README.md`** for humans: what it does, when to use it, setup, an example. Starts with `# <Display Name>`.
-- **`csp.json`** with exactly these keys:
-
-  ```json
-  {
-    "name": "PR Review Checklist",
-    "description": "One line shown on the catalogue card (max 120 chars).",
-    "version": "1.3.0",
-    "tools": ["claude-code", "cursor"],
-    "category": "code-review",
-    "owner": "firstname.lastname@yamaha-motor-india.com",
-    "ownerName": "Firstname Lastname",
-    "ownerTeam": "ai-coe",
-    "licence": "internal",
-    "changelog": "What changed in this version, one line."
-  }
-  ```
-
-  | Key         | Allowed values |
-  |-------------|----------------|
-  | `version`   | Semver, e.g. `1.3.0` |
-  | `tools`     | Any of `claude-code`, `cursor`, `copilot`, `windsurf` (MCP packages list all four) |
-  | `category`  | `code-review`, `testing-qa`, `data-migrations`, `docs-knowledge`, `git-workflow`, `security` |
-  | `ownerTeam` | `ai-coe`, `platform`, `data`, `qa`, `security` |
-  | `licence`   | `internal` or an allow-listed SPDX id (see below) |
+- **A `SKILL.md` manifest.** YAML frontmatter with `name` (must equal the slug) and `description` (one or two sentences, written for the model, saying when to use it). The body is the instructions for the AI.
 
 - **Optional supporting files** in `scripts/`, `references/` or `templates/`. Text only.
 
@@ -89,7 +46,6 @@ npx -y @ymsli/csp@^0 validate --changed-since origin/main
 - **No secrets, ever.** No API keys, tokens, passwords, connection strings or real hostnames with credentials. Any secret pushed to this repo, even on a branch that is later deleted, is treated as compromised and must be rotated by its owner. Deleting the commit is not enough.
 - **Licences.** `licence` must be `internal` or one of `MIT`, `Apache-2.0`, `BSD-2-Clause`, `BSD-3-Clause`, `ISC`. Do not vendor third-party code under any other licence.
 - **No binaries.** Text files only, at most 500 files and 20 MB per package.
-- **Pin MCP packages.** Exact versions only, no `@latest`.
 
 CI also warns (without failing) on risky patterns such as `curl ... | sh`, `rm -rf`, `eval`, unknown URLs and prompt-injection phrasing. Expect the reviewer to ask about them.
 

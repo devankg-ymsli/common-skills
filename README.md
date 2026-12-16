@@ -1,6 +1,6 @@
 # Common Skills
 
-This repo is the source of truth for the Common Skills Platform: the internal catalogue of AI coding skills, agents and MCP server configs for Claude Code, Cursor, GitHub Copilot and Windsurf.
+This repo is the source of truth for the Common Skills Platform: the internal catalogue of AI coding skills for Claude Code, Cursor, GitHub Copilot and Windsurf.
 
 Most people never need to open this repo. Browse, install and rate skills on the site:
 
@@ -16,7 +16,7 @@ Use this repo if you want to submit or update a package with a pull request, or 
 common-skills/
   skills/
     <slug>/
-      SKILL.md | AGENT.md | mcp.json   exactly one; decides the type
+      SKILL.md                         the instructions the AI loads
       README.md                        for humans
       csp.json                         catalogue metadata (required)
       scripts/ references/ templates/  optional supporting files
@@ -28,13 +28,7 @@ common-skills/
   CONTRIBUTING.md
 ```
 
-Every package lives in its own `skills/<slug>/` folder, so slugs are unique across skills, agents and MCP configs. The manifest file decides the type:
-
-| Manifest   | Type  | What it is                                              |
-|------------|-------|---------------------------------------------------------|
-| `SKILL.md` | skill | Instructions the AI loads when the task matches         |
-| `AGENT.md` | agent | A system prompt for a sub-agent with a focused job      |
-| `mcp.json` | mcp   | An MCP server config with documented env variables      |
+Every skill lives in its own `skills/<slug>/` folder, so slugs are unique across the catalogue. `SKILL.md` holds the instructions the AI loads when the task matches; `README.md` explains the skill to a human deciding whether to install it.
 
 ## How a skill gets listed
 

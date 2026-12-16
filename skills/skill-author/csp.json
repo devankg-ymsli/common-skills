@@ -1,0 +1,17 @@
+{
+  "name": "Skill Author",
+  "description": "Scaffolds and reviews a Common Skills package so it passes CI and reads well before you open the PR.",
+  "version": "1.0.2",
+  "tools": [
+    "claude-code",
+    "cursor",
+    "copilot",
+    "windsurf"
+  ],
+  "category": "docs-knowledge",
+  "owner": "devankg@yamaha-motor-india.com",
+  "ownerName": "Devank G.",
+  "ownerTeam": "ai-coe",
+  "licence": "internal",
+  "changelog": "Checks the description against the triggering guidance before the PR is opened."
+}

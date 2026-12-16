@@ -1,12 +1,17 @@
 {
-  "name": "Agent: Test Generator",
-  "description": "Reads your diff and drafts unit tests for changed functions in the repo's existing style.",
-  "version": "1.1.0",
-  "tools": ["claude-code"],
+  "name": "Test Generator",
+  "description": "Writes unit tests for the functions you changed, matching the test style already used in the repo.",
+  "version": "1.2.0",
+  "tools": [
+    "claude-code",
+    "cursor",
+    "copilot",
+    "windsurf"
+  ],
   "category": "testing-qa",
-  "owner": "ananya.iyer@yamaha-motor-india.com",
-  "ownerName": "Ananya Iyer",
-  "ownerTeam": "ai-coe",
+  "owner": "priya.nair@yamaha-motor-india.com",
+  "ownerName": "Priya Nair",
+  "ownerTeam": "qa",
   "licence": "internal",
-  "changelog": "Runs only the touched test files and marks tests that expose bugs instead of editing source."
+  "changelog": "Detects the runner from config files rather than guessing from the lockfile."
 }
