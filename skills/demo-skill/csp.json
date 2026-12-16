@@ -1,0 +1,24 @@
+{
+  "name": "Demo Skill",
+  "description": "Does a demo thing properly for the end to end check.",
+  "version": "1.0.0",
+  "tools": [
+    "claude-code"
+  ],
+  "primaryPractice": "backend-engineering",
+  "applicablePractices": [],
+  "lifecycleStages": [
+    "development"
+  ],
+  "capabilities": [
+    "review"
+  ],
+  "technologies": [
+    "java"
+  ],
+  "owner": "devankg@yamaha-motor-india.com",
+  "ownerName": "Devank G.",
+  "ownerTeam": "ai-coe",
+  "licence": "internal",
+  "changelog": "First release."
+}
