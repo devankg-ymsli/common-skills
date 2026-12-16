@@ -24,7 +24,8 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          # Matches the bundle's target; node:sqlite and modern syntax need it.
+          node-version: 22
 
       - name: Scope
         shell: bash
@@ -65,11 +66,16 @@ jobs:
           exit "$status"
 
       - name: Validate packages
-        # @ymsli/csp is published from the platform repo (common-skills-platform),
-        # not from this repo. Same checks as `csp validate` run locally:
-        # structure, frontmatter, csp.json, mcp.json schema, version bump,
-        # archive safety, licence, and risk lint (warnings only).
-        run: npx -y @ymsli/csp@^0 validate --changed-since origin/main
+        # .github/validate.mjs is generated from common-skills-platform and
+        # committed here, so this runs with no install step and no access to
+        # that repo (it is private, and nothing is published to a registry).
+        # Same checks as the site's Submit form and the platform's own CI:
+        # structure, frontmatter, csp.json, version bump, archive safety,
+        # licence, and risk lint (warnings only).
+        #
+        # Do not edit that file. The platform's CI fails when it drifts from
+        # the source it was built from.
+        run: node .github/validate.mjs --changed-since origin/main
 
       - name: Secrets (gitleaks)
         uses: gitleaks/gitleaks-action@v2
