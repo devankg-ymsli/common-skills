@@ -2,8 +2,29 @@
   "name": "SQL Migration Helper",
   "description": "Drafts reversible migrations and a rollback plan from a schema diff, using expand and contract.",
   "version": "0.1.0",
-  "tools": ["cursor"],
-  "category": "data-migrations",
+  "tools": [
+    "cursor"
+  ],
+  "primaryPractice": "backend-engineering",
+  "applicablePractices": [
+    "ai-data-engineering",
+    "sap-erp"
+  ],
+  "lifecycleStages": [
+    "development",
+    "release"
+  ],
+  "capabilities": [
+    "migration",
+    "planning",
+    "generation"
+  ],
+  "technologies": [
+    "sql",
+    "postgresql",
+    "oracle"
+  ],
+  "vettingStatus": "review",
   "owner": "kavya.rao@yamaha-motor-india.com",
   "ownerName": "Kavya Rao",
   "ownerTeam": "data",

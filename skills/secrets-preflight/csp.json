@@ -2,8 +2,31 @@
   "name": "Secrets Preflight",
   "description": "Scans staged changes for credentials and .env leaks before commit, and helps move them to Key Vault.",
   "version": "1.2.0",
-  "tools": ["claude-code", "cursor", "copilot", "windsurf"],
-  "category": "security",
+  "tools": [
+    "claude-code",
+    "cursor",
+    "copilot",
+    "windsurf"
+  ],
+  "primaryPractice": "cybersecurity",
+  "applicablePractices": [
+    "backend-engineering",
+    "web-oss-engineering",
+    "mobile-engineering"
+  ],
+  "lifecycleStages": [
+    "secure-development",
+    "security-testing"
+  ],
+  "capabilities": [
+    "validation",
+    "automation"
+  ],
+  "technologies": [
+    "git",
+    "azure"
+  ],
+  "vettingStatus": "vetted",
   "owner": "arjun.mehta@yamaha-motor-india.com",
   "ownerName": "Arjun Mehta",
   "ownerTeam": "security",

@@ -2,8 +2,28 @@
   "name": "API Changelog Writer",
   "description": "Drafts a consumer-facing API changelog from an OpenAPI diff, breaking changes first.",
   "version": "0.9.0",
-  "tools": ["claude-code", "copilot"],
-  "category": "docs-knowledge",
+  "tools": [
+    "claude-code",
+    "copilot"
+  ],
+  "primaryPractice": "backend-engineering",
+  "applicablePractices": [
+    "web-oss-engineering"
+  ],
+  "lifecycleStages": [
+    "development",
+    "release"
+  ],
+  "capabilities": [
+    "documentation",
+    "generation"
+  ],
+  "technologies": [
+    "openapi",
+    "java",
+    "spring-boot"
+  ],
+  "vettingStatus": "vetted",
   "owner": "rahul.verma@yamaha-motor-india.com",
   "ownerName": "Rahul Verma",
   "ownerTeam": "platform",

@@ -6,7 +6,28 @@
     "claude-code",
     "cursor"
   ],
-  "category": "testing-qa",
+  "primaryPractice": "quality-engineering",
+  "applicablePractices": [
+    "backend-engineering",
+    "web-oss-engineering"
+  ],
+  "lifecycleStages": [
+    "test-execution",
+    "reporting",
+    "testing"
+  ],
+  "capabilities": [
+    "troubleshooting",
+    "analysis",
+    "remediation"
+  ],
+  "technologies": [
+    "junit",
+    "jest",
+    "pytest",
+    "github"
+  ],
+  "vettingStatus": "vetted",
   "owner": "priya.nair@yamaha-motor-india.com",
   "ownerName": "Priya Nair",
   "ownerTeam": "qa",

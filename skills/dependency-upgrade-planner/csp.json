@@ -6,7 +6,29 @@
     "claude-code",
     "cursor"
   ],
-  "category": "security",
+  "primaryPractice": "cybersecurity",
+  "applicablePractices": [
+    "backend-engineering",
+    "web-oss-engineering",
+    "mobile-engineering"
+  ],
+  "lifecycleStages": [
+    "assessment",
+    "remediation",
+    "build"
+  ],
+  "capabilities": [
+    "planning",
+    "analysis",
+    "remediation"
+  ],
+  "technologies": [
+    "java",
+    "node",
+    "gradle",
+    "maven"
+  ],
+  "vettingStatus": "vetted",
   "owner": "arjun.mehta@yamaha-motor-india.com",
   "ownerName": "Arjun Mehta",
   "ownerTeam": "security",

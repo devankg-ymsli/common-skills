@@ -7,7 +7,27 @@
     "cursor",
     "copilot"
   ],
-  "category": "code-review",
+  "primaryPractice": "web-oss-engineering",
+  "applicablePractices": [
+    "mobile-engineering"
+  ],
+  "lifecycleStages": [
+    "design",
+    "development",
+    "testing"
+  ],
+  "capabilities": [
+    "review",
+    "validation"
+  ],
+  "technologies": [
+    "html",
+    "css",
+    "react",
+    "android",
+    "ios"
+  ],
+  "vettingStatus": "vetted",
   "owner": "rahul.verma@yamaha-motor-india.com",
   "ownerName": "Rahul Verma",
   "ownerTeam": "platform",

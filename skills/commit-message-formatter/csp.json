@@ -2,8 +2,23 @@
   "name": "Commit Message Formatter",
   "description": "Rewrites unpushed commit messages into Conventional Commits before you push.",
   "version": "1.0.2",
-  "tools": ["claude-code"],
-  "category": "git-workflow",
+  "tools": [
+    "claude-code"
+  ],
+  "primaryPractice": "shared-engineering",
+  "applicablePractices": [],
+  "lifecycleStages": [
+    "development"
+  ],
+  "capabilities": [
+    "automation",
+    "documentation"
+  ],
+  "technologies": [
+    "git",
+    "github"
+  ],
+  "vettingStatus": "vetted",
   "owner": "devankg@yamaha-motor-india.com",
   "ownerName": "Devank G.",
   "ownerTeam": "ai-coe",

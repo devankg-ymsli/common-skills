@@ -2,8 +2,24 @@
   "name": "ADR Writer",
   "description": "Writes Architecture Decision Records in the team template, numbered and filed with your existing ADRs.",
   "version": "1.0.0",
-  "tools": ["claude-code", "cursor", "windsurf"],
-  "category": "docs-knowledge",
+  "tools": [
+    "claude-code",
+    "cursor",
+    "windsurf"
+  ],
+  "primaryPractice": "shared-engineering",
+  "applicablePractices": [],
+  "lifecycleStages": [
+    "design"
+  ],
+  "capabilities": [
+    "documentation",
+    "generation"
+  ],
+  "technologies": [
+    "git"
+  ],
+  "vettingStatus": "vetted",
   "owner": "rahul.verma@yamaha-motor-india.com",
   "ownerName": "Rahul Verma",
   "ownerTeam": "platform",

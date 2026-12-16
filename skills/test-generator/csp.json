@@ -8,7 +8,29 @@
     "copilot",
     "windsurf"
   ],
-  "category": "testing-qa",
+  "primaryPractice": "quality-engineering",
+  "applicablePractices": [
+    "backend-engineering",
+    "web-oss-engineering",
+    "mobile-engineering",
+    "ai-data-engineering"
+  ],
+  "lifecycleStages": [
+    "test-design",
+    "test-execution",
+    "testing"
+  ],
+  "capabilities": [
+    "generation",
+    "validation"
+  ],
+  "technologies": [
+    "junit",
+    "jest",
+    "vitest",
+    "pytest"
+  ],
+  "vettingStatus": "vetted",
   "owner": "priya.nair@yamaha-motor-india.com",
   "ownerName": "Priya Nair",
   "ownerTeam": "qa",

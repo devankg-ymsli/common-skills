@@ -8,7 +8,21 @@
     "copilot",
     "windsurf"
   ],
-  "category": "docs-knowledge",
+  "primaryPractice": "shared-engineering",
+  "applicablePractices": [],
+  "lifecycleStages": [
+    "development"
+  ],
+  "capabilities": [
+    "generation",
+    "validation",
+    "documentation"
+  ],
+  "technologies": [
+    "git",
+    "github"
+  ],
+  "vettingStatus": "vetted",
   "owner": "devankg@yamaha-motor-india.com",
   "ownerName": "Devank G.",
   "ownerTeam": "ai-coe",

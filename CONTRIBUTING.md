@@ -27,7 +27,41 @@ The folder contains:
 
 - **A `SKILL.md` manifest.** YAML frontmatter with `name` (must equal the slug) and `description` (one or two sentences, written for the model, saying when to use it). The body is the instructions for the AI.
 
+- **A `csp.json`** with the catalogue metadata. The Submit form writes it for you; on a direct PR you write it yourself.
+
 - **Optional supporting files** in `scripts/`, `references/` or `templates/`. Text only.
+
+## How a skill is classified
+
+Four dimensions, and a skill is tagged on all of them rather than filed under one category. The point is that a package appears wherever it is useful without being copied.
+
+| Field | What it answers | Values |
+|---|---|---|
+| `primaryPractice` | Who owns it | One of the nine practices |
+| `applicablePractices` | Who else reuses it | Any other practices; empty is fine |
+| `lifecycleStages` | When in the work it is reached for | Stages belonging to the practices above |
+| `capabilities` | What it does | `review`, `generation`, `validation`, `analysis`, `automation`, `documentation`, `planning`, `migration`, `remediation`, `troubleshooting` |
+| `technologies` | What it is for | Free lowercase tags: `spring-boot`, `abap`, `pytest` |
+
+The nine practices are `sap-erp`, `business-platforms`, `backend-engineering`, `web-oss-engineering`, `mobile-engineering`, `ai-data-engineering`, `quality-engineering`, `cybersecurity` and `shared-engineering`. They are fixed: a PR cannot add one.
+
+**Lifecycle stages are practice-specific.** SAP & ERP runs Analysis → Configuration → Development → Integration → Testing → Transport & release → Support; AI & Data runs Data preparation → Experimentation → Model development → Evaluation → Deployment → Monitoring. There is no company-wide SDLC, so a stage is only valid next to a practice that defines it — `csp validate` fails a package that lists `transport-release` without claiming SAP & ERP, and tells you which practice owns it.
+
+A skill may carry stages from several practices at once. Test Generator is at `test-design` and `test-execution` for Quality Engineering, and at `testing` for Backend, Web and Mobile:
+
+```json
+{
+  "primaryPractice": "quality-engineering",
+  "applicablePractices": ["backend-engineering", "web-oss-engineering", "mobile-engineering"],
+  "lifecycleStages": ["test-design", "test-execution", "testing"],
+  "capabilities": ["generation", "validation"],
+  "technologies": ["junit", "jest", "pytest"]
+}
+```
+
+Use `shared-engineering` as the primary practice when no single practice owns the skill — a Git commit formatter, an ADR writer. Do not list it *alongside* an owning practice; that is a warning, because it reads as uncertainty about which the skill is.
+
+`vettingStatus` is not yours to set: a submission starts as `draft` and a reviewer promotes it on the PR.
 
 ## Validate locally
 

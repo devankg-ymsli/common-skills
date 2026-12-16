@@ -6,7 +6,27 @@
     "claude-code",
     "cursor"
   ],
-  "category": "data-migrations",
+  "primaryPractice": "backend-engineering",
+  "applicablePractices": [
+    "ai-data-engineering",
+    "sap-erp"
+  ],
+  "lifecycleStages": [
+    "development",
+    "operations",
+    "data-preparation"
+  ],
+  "capabilities": [
+    "review",
+    "analysis"
+  ],
+  "technologies": [
+    "sql",
+    "postgresql",
+    "oracle",
+    "hana"
+  ],
+  "vettingStatus": "vetted",
   "owner": "kavya.rao@yamaha-motor-india.com",
   "ownerName": "Kavya Rao",
   "ownerTeam": "data",

@@ -18,7 +18,7 @@ common-skills/
     <slug>/
       SKILL.md                         the instructions the AI loads
       README.md                        for humans
-      csp.json                         catalogue metadata (required)
+      csp.json                         practice, lifecycle, capability, tech (required)
       scripts/ references/ templates/  optional supporting files
   .github/
     CODEOWNERS
